@@ -75,7 +75,14 @@ services:
 
   redis:
     image: redis:8-alpine
-    command: redis-server --appendonly yes
+    # --aof-load-corrupt-tail-max-size lets Redis auto-truncate a corrupted
+    # AOF tail instead of refusing to start. Without it, an unclean host
+    # shutdown (power loss / forced reboot) that truncates the appendonly
+    # file leaves Redis in a permanent crash loop ("Bad file format reading
+    # the append only file"), which takes the whole Tracearr stack down
+    # because the app cannot reach its cache. 1 MiB covers a torn final
+    # write while still refusing genuinely large corruption.
+    command: redis-server --appendonly yes --aof-load-corrupt-tail-max-size 1048576
     volumes:
       - redis_data:/data
     healthcheck:

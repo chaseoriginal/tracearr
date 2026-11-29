@@ -24,7 +24,7 @@
 
 services:
   tracearr:
-    image: ghcr.io/connorgallopo/tracearr@sha256:6bcaf17c012b4fe11b898f343244af19b3c87b7847bdc652897e2c9781465f2c
+    image: ghcr.io/connorgallopo/tracearr:3.3.0
     ports:
       - "${PORT:-3030}:3000"
     environment:

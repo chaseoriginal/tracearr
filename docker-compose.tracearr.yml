@@ -74,7 +74,7 @@ services:
       - tracearr_tracearr-network
 
   redis:
-    image: redis:8-alpine
+    image: redis:8.12.1-alpine
     # --aof-load-corrupt-tail-max-size lets Redis auto-truncate a corrupted
     # AOF tail instead of refusing to start. Without it, an unclean host
     # shutdown (power loss / forced reboot) that truncates the appendonly
